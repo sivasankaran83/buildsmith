@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Buildsmith.Core\Buildsmith.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- TargetFramework, Nullable, ImplicitUsings come from Directory.Build.props -->
+  </PropertyGroup>
+
+</Project>

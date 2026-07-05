@@ -1,0 +1,322 @@
+
+<style>
+:root {
+  --az-bg: #F7F9FC;
+  --az-surface: #FFFFFF;
+  --az-border: #D0D7E2;
+  --az-text: #1A1A2E;
+  --az-sub: #5A6478;
+  --az-line: #8A96A8;
+  --az-zone1-bg: #EBF3FD; --az-zone1-bd: #2B7CD3; --az-zone1-hd: #2B7CD3;
+  --az-zone2-bg: #F0EBF9; --az-zone2-bd: #7B4DB7; --az-zone2-hd: #7B4DB7;
+  --az-zone3-bg: #FFF4E5; --az-zone3-bd: #C07A00; --az-zone3-hd: #C07A00;
+  --az-zone4-bg: #E9F6EE; --az-zone4-bd: #1A7A3C; --az-zone4-hd: #1A7A3C;
+  --az-zone5-bg: #FDE8E8; --az-zone5-bd: #C0392B; --az-zone5-hd: #C0392B;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --az-bg:#111827;--az-surface:#1E2535;--az-border:#2E3A50;
+    --az-text:#E8EDF5;--az-sub:#8A96B4;--az-line:#4A5568;
+    --az-zone1-bg:#0D1E30;--az-zone1-bd:#3A8EE8;--az-zone1-hd:#3A8EE8;
+    --az-zone2-bg:#1A1228;--az-zone2-bd:#9B6DD6;--az-zone2-hd:#9B6DD6;
+    --az-zone3-bg:#1E1608;--az-zone3-bd:#D4960A;--az-zone3-hd:#D4960A;
+    --az-zone4-bg:#0A1810;--az-zone4-bd:#2A9E52;--az-zone4-hd:#2A9E52;
+    --az-zone5-bg:#1E0B0B;--az-zone5-bd:#E05050;--az-zone5-hd:#E05050;
+  }
+}
+.azd { background: var(--az-bg); padding: 24px 20px 20px; border-radius: 8px; }
+.azd svg { display: block; }
+</style>
+<div class="azd">
+<svg width="100%" viewBox="0 0 680 1020" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>Agentic AI Architectural Blueprint</title>
+  <desc>Five-zone Azure-style architecture diagram: Client Gateways, Orleans Orchestration, LiteLLM Proxy Gateway, External LLM Providers, and PostgreSQL Persistence.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M1 1.5L6.5 4L1 6.5" fill="none" stroke="context-stroke" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="680" height="1020" fill="var(--az-bg)" rx="8"/>
+
+  <!-- TITLE -->
+  <text x="340" y="28" text-anchor="middle" fill="var(--az-text)" font-size="15" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" letter-spacing="0.2">Agentic AI Architectural Blueprint</text>
+  <text x="340" y="44" text-anchor="middle" fill="var(--az-sub)" font-size="9" font-family="Segoe UI, system-ui, sans-serif">Microsoft Orleans · MAF · LiteLLM-Rust · PostgreSQL</text>
+  <line x1="40" y1="50" x2="640" y2="50" stroke="var(--az-border)" stroke-width="1"/>
+
+  <!-- ═══ ZONE 1: CLIENT GATEWAYS ═══ -->
+  <rect x="16" y="58" width="648" height="132" rx="8" fill="var(--az-zone1-bg)" stroke="var(--az-zone1-bd)" stroke-width="1.5"/>
+  <rect x="16" y="58" width="648" height="26" rx="8" fill="var(--az-zone1-hd)"/>
+  <rect x="16" y="74" width="648" height="10" fill="var(--az-zone1-hd)"/>
+  <text x="30" y="75" fill="#FFFFFF" font-size="11" font-weight="600" font-family="Segoe UI, system-ui, sans-serif" letter-spacing="0.3">Client and Event Gateways</text>
+
+  <g>
+    <rect x="52" y="96" width="44" height="44" rx="10" fill="#2B7CD3"/>
+    <rect x="63" y="104" width="22" height="16" rx="2" fill="none" stroke="#fff" stroke-width="1.5"/>
+    <line x1="74" y1="120" x2="74" y2="125" stroke="#fff" stroke-width="1.5"/>
+    <line x1="69" y1="125" x2="79" y2="125" stroke="#fff" stroke-width="1.5"/>
+    <text x="74" y="154" text-anchor="middle" fill="var(--az-text)" font-size="10" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Web UI / Chat</text>
+    <text x="74" y="167" text-anchor="middle" fill="var(--az-sub)" font-size="9" font-family="Segoe UI, system-ui, sans-serif">HTTP / WebSocket</text>
+  </g>
+
+  <g>
+    <rect x="202" y="96" width="44" height="44" rx="10" fill="#2B7CD3"/>
+    <rect x="212" y="105" width="18" height="13" rx="3" fill="none" stroke="#fff" stroke-width="1.5"/>
+    <path d="M215 118 L215 122 L219 118Z" fill="#fff"/>
+    <rect x="218" y="111" width="14" height="10" rx="2" fill="#fff" opacity="0.5"/>
+    <text x="224" y="154" text-anchor="middle" fill="var(--az-text)" font-size="10" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Slack / Teams</text>
+    <text x="224" y="167" text-anchor="middle" fill="var(--az-sub)" font-size="9" font-family="Segoe UI, system-ui, sans-serif">Bot Webhook</text>
+  </g>
+
+  <g>
+    <rect x="352" y="96" width="44" height="44" rx="10" fill="#2B7CD3"/>
+    <circle cx="374" cy="118" r="10" fill="none" stroke="#fff" stroke-width="1.5"/>
+    <line x1="374" y1="113" x2="374" y2="118" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="374" y1="118" x2="379" y2="121" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="374" y="154" text-anchor="middle" fill="var(--az-text)" font-size="10" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Background Triggers</text>
+    <text x="374" y="167" text-anchor="middle" fill="var(--az-sub)" font-size="9" font-family="Segoe UI, system-ui, sans-serif">Cron / Event-driven</text>
+  </g>
+
+  <g>
+    <rect x="554" y="96" width="44" height="44" rx="10" fill="#2B7CD3"/>
+    <path d="M569 110 L569 114 M577 110 L577 114 M566 114 L580 114 L580 120 Q573 126 566 120 L566 114Z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="573" y1="126" x2="573" y2="131" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="576" y="154" text-anchor="middle" fill="var(--az-text)" font-size="10" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">API Webhooks</text>
+    <text x="576" y="167" text-anchor="middle" fill="var(--az-sub)" font-size="9" font-family="Segoe UI, system-ui, sans-serif">External Integrations</text>
+  </g>
+
+  <line x1="340" y1="190" x2="340" y2="214" stroke="var(--az-line)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <rect x="232" y="194" width="216" height="14" rx="3" fill="var(--az-bg)"/>
+  <text x="340" y="205" text-anchor="middle" fill="var(--az-sub)" font-size="9" font-family="Segoe UI, system-ui, sans-serif">gRPC / WebSocket / HTTP</text>
+
+  <!-- ═══ ZONE 2: ORLEANS ORCHESTRATION ═══ -->
+  <rect x="16" y="216" width="648" height="248" rx="8" fill="var(--az-zone2-bg)" stroke="var(--az-zone2-bd)" stroke-width="1.5"/>
+  <rect x="16" y="216" width="648" height="26" rx="8" fill="var(--az-zone2-hd)"/>
+  <rect x="16" y="232" width="648" height="10" fill="var(--az-zone2-hd)"/>
+  <text x="30" y="233" fill="#FFFFFF" font-size="11" font-weight="600" font-family="Segoe UI, system-ui, sans-serif" letter-spacing="0.3">Orchestration - Microsoft Orleans Cluster</text>
+
+  <!-- Grain 1 -->
+  <rect x="28" y="250" width="296" height="200" rx="6" fill="var(--az-surface)" stroke="var(--az-zone2-bd)" stroke-width="1" stroke-dasharray="5 3"/>
+  <rect x="44" y="260" width="34" height="34" rx="7" fill="#7B4DB7"/>
+  <circle cx="61" cy="272" r="6" fill="none" stroke="#fff" stroke-width="1.5"/>
+  <path d="M51 288 Q61 282 71 288" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="84" y="273" fill="var(--az-text)" font-size="10" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">User Session Grain</text>
+  <text x="84" y="286" fill="var(--az-sub)" font-size="9" font-family="Segoe UI, system-ui, sans-serif">Virtual Actor #001</text>
+  <rect x="40" y="302" width="276" height="138" rx="6" fill="var(--az-zone2-bg)" stroke="var(--az-zone2-bd)" stroke-width="1"/>
+  <rect x="50" y="310" width="28" height="28" rx="6" fill="#7B4DB7"/>
+  <circle cx="64" cy="320" r="5" fill="none" stroke="#fff" stroke-width="1.3"/>
+  <path d="M58 326 Q60 330 64 329 Q68 330 70 326" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="84" y="321" fill="var(--az-text)" font-size="10" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">Microsoft Agent Framework</text>
+  <text x="84" y="333" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Semantic Kernel integration</text>
+  <line x1="40" y1="344" x2="316" y2="344" stroke="var(--az-border)" stroke-width="0.8"/>
+  <text x="50" y="358" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Core Reasoning Engine</text>
+  <text x="50" y="372" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Multi-Agent Orchestrator</text>
+  <text x="50" y="386" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">DigitalWorker Identity / IHitlProvider</text>
+  <text x="50" y="400" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Prompt and System Instructions</text>
+  <text x="50" y="428" fill="var(--az-zone2-bd)" font-size="8" font-family="Segoe UI, system-ui, sans-serif" font-style="italic">State auto-persisted to PostgreSQL</text>
+
+  <!-- Grain 2 -->
+  <rect x="356" y="250" width="296" height="200" rx="6" fill="var(--az-surface)" stroke="var(--az-zone2-bd)" stroke-width="1" stroke-dasharray="5 3"/>
+  <rect x="372" y="260" width="34" height="34" rx="7" fill="#7B4DB7"/>
+  <circle cx="389" cy="272" r="6" fill="none" stroke="#fff" stroke-width="1.5"/>
+  <path d="M379 288 Q389 282 399 288" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="412" y="273" fill="var(--az-text)" font-size="10" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">Background Task Grain</text>
+  <text x="412" y="286" fill="var(--az-sub)" font-size="9" font-family="Segoe UI, system-ui, sans-serif">Virtual Actor #002 .. N</text>
+  <rect x="368" y="302" width="276" height="138" rx="6" fill="var(--az-zone2-bg)" stroke="var(--az-zone2-bd)" stroke-width="1"/>
+  <rect x="378" y="310" width="28" height="28" rx="6" fill="#7B4DB7"/>
+  <circle cx="392" cy="320" r="5" fill="none" stroke="#fff" stroke-width="1.3"/>
+  <path d="M386 326 Q388 330 392 329 Q396 330 398 326" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="412" y="321" fill="var(--az-text)" font-size="10" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">Microsoft Agent Framework</text>
+  <text x="412" y="333" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Semantic Kernel integration</text>
+  <line x1="368" y1="344" x2="644" y2="344" stroke="var(--az-border)" stroke-width="0.8"/>
+  <text x="378" y="358" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Core Reasoning Engine</text>
+  <text x="378" y="372" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Multi-Agent Orchestrator</text>
+  <text x="378" y="386" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">DigitalWorker Identity / IHitlProvider</text>
+  <text x="378" y="400" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Prompt and System Instructions</text>
+  <text x="378" y="428" fill="var(--az-zone2-bd)" font-size="8" font-family="Segoe UI, system-ui, sans-serif" font-style="italic">Local gRPC loop between silos</text>
+
+  <line x1="324" y1="350" x2="356" y2="350" stroke="var(--az-zone2-bd)" stroke-width="1.2" marker-end="url(#ah)" marker-start="url(#ah)" stroke-dasharray="4 2"/>
+
+  <line x1="340" y1="464" x2="340" y2="488" stroke="var(--az-line)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <rect x="210" y="468" width="260" height="14" rx="3" fill="var(--az-bg)"/>
+  <text x="340" y="479" text-anchor="middle" fill="var(--az-sub)" font-size="9" font-family="Segoe UI, system-ui, sans-serif">OpenAI-compatible payload / HTTPS</text>
+
+  <!-- ═══ ZONE 3: LITELLM PROXY ═══ -->
+  <!-- Zone 3 height increased to 170 to give text room -->
+  <rect x="16" y="490" width="648" height="170" rx="8" fill="var(--az-zone3-bg)" stroke="var(--az-zone3-bd)" stroke-width="1.5"/>
+  <rect x="16" y="490" width="648" height="26" rx="8" fill="var(--az-zone3-hd)"/>
+  <rect x="16" y="506" width="648" height="10" fill="var(--az-zone3-hd)"/>
+  <text x="30" y="507" fill="#FFFFFF" font-size="11" font-weight="600" font-family="Segoe UI, system-ui, sans-serif" letter-spacing="0.3">Proxy - LiteLLM-Rust API Gateway</text>
+  <text x="610" y="507" text-anchor="end" fill="rgba(255,255,255,0.85)" font-size="9" font-family="Segoe UI, system-ui, sans-serif">sub-0.1ms / Native Rust</text>
+
+  <!-- Dynamic Router — icon cx=56, text lines start at y=574, box right edge=148 -->
+  <!-- Cap each text line so it stays inside the 148px right border (x=148 is divider) -->
+  <g>
+    <rect x="38" y="526" width="36" height="36" rx="8" fill="#C07A00"/>
+    <line x1="56" y1="536" x2="56" y2="554" stroke="#fff" stroke-width="1.3"/>
+    <line x1="50" y1="542" x2="62" y2="542" stroke="#fff" stroke-width="1.3"/>
+    <circle cx="50" cy="536" r="3" fill="#fff"/>
+    <circle cx="62" cy="548" r="3" fill="#fff"/>
+    <text x="56" y="576" text-anchor="middle" fill="var(--az-text)" font-size="9.5" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Dynamic Router</text>
+    <text x="56" y="589" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">Weighted load balance</text>
+    <text x="56" y="601" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">Model affinity routing</text>
+    <text x="56" y="613" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">Instant failover chain</text>
+    <text x="56" y="625" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">Priority hot-path first</text>
+    <text x="56" y="647" text-anchor="middle" fill="var(--az-zone3-bd)" font-size="7.5" font-family="Segoe UI, system-ui, sans-serif" font-style="italic">Vendor-agnostic dispatch</text>
+  </g>
+
+  <!-- Token Tracker — centred at x=216, inside x=164..324 -->
+  <g>
+    <rect x="198" y="526" width="36" height="36" rx="8" fill="#C07A00"/>
+    <rect x="208" y="536" width="16" height="18" rx="2" fill="none" stroke="#fff" stroke-width="1.3"/>
+    <line x1="211" y1="541" x2="221" y2="541" stroke="#fff" stroke-width="1"/>
+    <line x1="211" y1="545" x2="221" y2="545" stroke="#fff" stroke-width="1"/>
+    <line x1="211" y1="549" x2="217" y2="549" stroke="#fff" stroke-width="1"/>
+    <text x="216" y="576" text-anchor="middle" fill="var(--az-text)" font-size="9.5" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Token Tracker</text>
+    <text x="216" y="589" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">Real-time cost budgeting</text>
+    <text x="216" y="601" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">Per-tenant quota limits</text>
+    <text x="216" y="613" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">Usage telemetry emit</text>
+    <text x="216" y="625" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">Cost ledger to PostgreSQL</text>
+  </g>
+
+  <!-- Resiliency — centred at x=376, inside x=324..484 -->
+  <g>
+    <rect x="358" y="526" width="36" height="36" rx="8" fill="#C07A00"/>
+    <path d="M376 537 L376 547 L370 553 L376 559 L382 553 L376 547" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+    <text x="376" y="576" text-anchor="middle" fill="var(--az-text)" font-size="9.5" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Resiliency</text>
+    <text x="376" y="589" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">Circuit breaker pattern</text>
+    <text x="376" y="601" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">Retry with backoff</text>
+    <text x="376" y="613" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">Zero-downtime vendor swap</text>
+    <text x="376" y="625" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">Health probing</text>
+  </g>
+
+  <!-- Guardrails — centred at x=576, inside x=484..664 -->
+  <g>
+    <rect x="558" y="526" width="36" height="36" rx="8" fill="#C07A00"/>
+    <path d="M576 537 L582 540 L582 547 Q582 554 576 557 Q570 554 570 547 L570 540 Z" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+    <line x1="576" y1="543" x2="576" y2="549" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="576" cy="552" r="1" fill="#fff"/>
+    <text x="576" y="576" text-anchor="middle" fill="var(--az-text)" font-size="9.5" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Guardrails</text>
+    <text x="576" y="589" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">Input content validation</text>
+    <text x="576" y="601" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">PII / PHI filter</text>
+    <text x="576" y="613" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">Prompt injection guard</text>
+    <text x="576" y="625" text-anchor="middle" fill="var(--az-sub)" font-size="8" font-family="Segoe UI, system-ui, sans-serif">Deny-by-default policy</text>
+  </g>
+
+  <!-- dividers between proxy caps -->
+  <line x1="164" y1="520" x2="164" y2="656" stroke="var(--az-border)" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <line x1="324" y1="520" x2="324" y2="656" stroke="var(--az-border)" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <line x1="484" y1="520" x2="484" y2="656" stroke="var(--az-border)" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+  <!-- fork connectors down — shifted to match new zone3 bottom (490+170=660) -->
+  <path d="M200 660 L200 680 L200 706" fill="none" stroke="var(--az-line)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <path d="M500 660 L500 680 L500 706" fill="none" stroke="var(--az-line)" stroke-width="1.5" marker-end="url(#ah)" stroke-dasharray="6 3"/>
+  <rect x="92" y="674" width="216" height="12" rx="2" fill="var(--az-bg)"/>
+  <text x="200" y="684" text-anchor="middle" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">SSL outbound - vendor APIs</text>
+  <rect x="376" y="674" width="248" height="12" rx="2" fill="var(--az-bg)"/>
+  <text x="500" y="684" text-anchor="middle" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Internal network - pgvector / grain state</text>
+
+  <!-- ═══ ZONE 4: EXTERNAL LLM PROVIDERS ═══ -->
+  <!-- Shifted down by 14px (zone3 grew from 156 to 170) -->
+  <rect x="16" y="708" width="314" height="296" rx="8" fill="var(--az-zone4-bg)" stroke="var(--az-zone4-bd)" stroke-width="1.5"/>
+  <rect x="16" y="708" width="314" height="26" rx="8" fill="var(--az-zone4-hd)"/>
+  <rect x="16" y="724" width="314" height="10" fill="var(--az-zone4-hd)"/>
+  <text x="30" y="725" fill="#FFFFFF" font-size="11" font-weight="600" font-family="Segoe UI, system-ui, sans-serif" letter-spacing="0.3">External LLM Providers</text>
+
+  <!-- OpenAI -->
+  <g>
+    <rect x="36" y="746" width="40" height="40" rx="9" fill="#1A7A3C"/>
+    <circle cx="56" cy="766" r="9" fill="none" stroke="#fff" stroke-width="1.5"/>
+    <line x1="56" y1="757" x2="56" y2="775" stroke="#fff" stroke-width="1.3"/>
+    <line x1="47" y1="766" x2="65" y2="766" stroke="#fff" stroke-width="1.3"/>
+    <text x="56" y="800" text-anchor="middle" fill="var(--az-text)" font-size="10" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">OpenAI</text>
+    <text x="56" y="812" text-anchor="middle" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">GPT-4o / o3</text>
+  </g>
+
+  <!-- Anthropic -->
+  <g>
+    <rect x="140" y="746" width="40" height="40" rx="9" fill="#1A7A3C"/>
+    <path d="M153 775 L160 757 L167 775 M155 770 L165 770" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="160" y="800" text-anchor="middle" fill="var(--az-text)" font-size="10" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Anthropic</text>
+    <text x="160" y="812" text-anchor="middle" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Claude Sonnet 4.6</text>
+  </g>
+
+  <!-- DeepSeek -->
+  <g>
+    <rect x="244" y="746" width="40" height="40" rx="9" fill="#1A7A3C"/>
+    <path d="M258 774 Q264 758 270 774 M260 769 L268 769" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="264" y="800" text-anchor="middle" fill="var(--az-text)" font-size="10" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">DeepSeek</text>
+    <text x="264" y="812" text-anchor="middle" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">R1 Reasoning</text>
+  </g>
+
+  <!-- Local / vLLM — tightened label to two short lines, well inside left half of zone4 -->
+  <g>
+    <rect x="36" y="834" width="40" height="40" rx="9" fill="#1A7A3C"/>
+    <rect x="44" y="843" width="24" height="18" rx="3" fill="none" stroke="#fff" stroke-width="1.4"/>
+    <line x1="48" y1="849" x2="60" y2="849" stroke="#fff" stroke-width="1.1"/>
+    <line x1="48" y1="853" x2="60" y2="853" stroke="#fff" stroke-width="1.1"/>
+    <line x1="48" y1="857" x2="56" y2="857" stroke="#fff" stroke-width="1.1"/>
+    <text x="56" y="888" text-anchor="middle" fill="var(--az-text)" font-size="10" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Local / vLLM</text>
+    <text x="56" y="900" text-anchor="middle" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">On-prem inference</text>
+    <text x="56" y="912" text-anchor="middle" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Qwen / Llama / vLLM</text>
+  </g>
+
+  <!-- Note card inside zone4 -->
+  <rect x="28" y="928" width="292" height="64" rx="6" fill="var(--az-surface)" stroke="var(--az-zone4-bd)" stroke-width="1" stroke-dasharray="4 2"/>
+  <rect x="28" y="928" width="8" height="64" rx="3" fill="var(--az-zone4-bd)"/>
+  <text x="44" y="944" fill="var(--az-text)" font-size="9" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">All vendors behind unified OpenAI wire format.</text>
+  <text x="44" y="957" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Orleans grains are vendor-transparent.</text>
+  <text x="44" y="970" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Failover: primary to secondary to local.</text>
+  <text x="44" y="983" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Cost ledger written per-call via Token Tracker.</text>
+
+  <!-- ═══ ZONE 5: POSTGRESQL PERSISTENCE ═══ -->
+  <rect x="350" y="708" width="314" height="296" rx="8" fill="var(--az-zone5-bg)" stroke="var(--az-zone5-bd)" stroke-width="1.5"/>
+  <rect x="350" y="708" width="314" height="26" rx="8" fill="var(--az-zone5-hd)"/>
+  <rect x="350" y="724" width="314" height="10" fill="var(--az-zone5-hd)"/>
+  <text x="364" y="725" fill="#FFFFFF" font-size="11" font-weight="600" font-family="Segoe UI, system-ui, sans-serif" letter-spacing="0.3">Data and Persistence - PostgreSQL</text>
+
+  <!-- grain_state_store card -->
+  <rect x="362" y="746" width="290" height="118" rx="6" fill="var(--az-surface)" stroke="var(--az-border)" stroke-width="1"/>
+  <rect x="372" y="756" width="36" height="36" rx="8" fill="#C0392B"/>
+  <ellipse cx="390" cy="763" rx="10" ry="4" fill="none" stroke="#fff" stroke-width="1.3"/>
+  <line x1="380" y1="763" x2="380" y2="779" stroke="#fff" stroke-width="1.3"/>
+  <line x1="400" y1="763" x2="400" y2="779" stroke="#fff" stroke-width="1.3"/>
+  <ellipse cx="390" cy="779" rx="10" ry="4" fill="none" stroke="#fff" stroke-width="1.3"/>
+  <text x="416" y="767" fill="var(--az-text)" font-size="10" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">grain_state_store</text>
+  <text x="416" y="780" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Orleans auto-persistence provider</text>
+  <line x1="362" y1="799" x2="652" y2="799" stroke="var(--az-border)" stroke-width="0.8"/>
+  <text x="372" y="814" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Serialised MAF agent state per grain</text>
+  <text x="372" y="827" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Complete chat history (all turns)</text>
+  <text x="372" y="840" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Tenant-partitioned; write-through on each call</text>
+  <text x="372" y="853" fill="var(--az-zone5-bd)" font-size="8" font-family="Segoe UI, system-ui, sans-serif" font-style="italic">partitioned by tenant_id</text>
+
+  <!-- pgvector_store card -->
+  <rect x="362" y="874" width="290" height="118" rx="6" fill="var(--az-surface)" stroke="var(--az-border)" stroke-width="1"/>
+  <rect x="372" y="884" width="36" height="36" rx="8" fill="#C0392B"/>
+  <ellipse cx="390" cy="891" rx="10" ry="4" fill="none" stroke="#fff" stroke-width="1.3"/>
+  <line x1="380" y1="891" x2="380" y2="907" stroke="#fff" stroke-width="1.3"/>
+  <line x1="400" y1="891" x2="400" y2="907" stroke="#fff" stroke-width="1.3"/>
+  <ellipse cx="390" cy="907" rx="10" ry="4" fill="none" stroke="#fff" stroke-width="1.3"/>
+  <circle cx="386" cy="899" r="1.5" fill="#fff" opacity="0.8"/>
+  <circle cx="390" cy="897" r="1.5" fill="#fff" opacity="0.8"/>
+  <circle cx="394" cy="901" r="1.5" fill="#fff" opacity="0.8"/>
+  <text x="416" y="895" fill="var(--az-text)" font-size="10" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">pgvector_store</text>
+  <text x="416" y="908" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">pgvector 0.7+ extension</text>
+  <line x1="362" y1="927" x2="652" y2="927" stroke="var(--az-border)" stroke-width="0.8"/>
+  <text x="372" y="942" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Knowledge base chunks</text>
+  <text x="372" y="955" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">High-dimensional embeddings</text>
+  <text x="372" y="968" fill="var(--az-sub)" font-size="8.5" font-family="Segoe UI, system-ui, sans-serif">Semantic search context for RAG</text>
+  <text x="372" y="981" fill="var(--az-zone5-bd)" font-size="8" font-family="Segoe UI, system-ui, sans-serif" font-style="italic">Co-located with grain_state - same PG instance</text>
+
+  <!-- ═══ LEGEND ═══ -->
+  <rect x="16" y="1006" width="648" height="10" rx="4" fill="var(--az-surface)" stroke="var(--az-border)" stroke-width="1"/>
+  <line x1="72" y1="1011" x2="100" y2="1011" stroke="var(--az-line)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text x="106" y="1014" fill="var(--az-sub)" font-size="7.5" font-family="Segoe UI, system-ui, sans-serif">Sync call</text>
+  <line x1="178" y1="1011" x2="206" y2="1011" stroke="var(--az-line)" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ah)"/>
+  <text x="212" y="1014" fill="var(--az-sub)" font-size="7.5" font-family="Segoe UI, system-ui, sans-serif">Async / internal</text>
+  <rect x="300" y="1006" width="10" height="10" rx="2" fill="none" stroke="var(--az-zone2-bd)" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="316" y="1014" fill="var(--az-sub)" font-size="7.5" font-family="Segoe UI, system-ui, sans-serif">Sub-system boundary</text>
+  <rect x="430" y="1006" width="10" height="10" rx="2" fill="var(--az-zone2-bg)" stroke="var(--az-zone2-bd)" stroke-width="1.2"/>
+  <text x="446" y="1014" fill="var(--az-sub)" font-size="7.5" font-family="Segoe UI, system-ui, sans-serif">Logical zone (color-coded)</text>
+</svg>
+</div>

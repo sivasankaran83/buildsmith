@@ -1,0 +1,14 @@
+<Project>
+
+  <!-- Shared build settings for every project in the Buildsmith solution. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Strictness (TreatWarningsAsErrors) is intentionally deferred until the
+         scaffold settles; turn it on per-project once the surface stabilises. -->
+  </PropertyGroup>
+
+</Project>

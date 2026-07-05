@@ -1,0 +1,10 @@
+# Normalize line endings: Git stores LF, checks out native.
+* text=auto
+
+*.cs      text diff=csharp
+*.csproj  text
+*.props   text
+*.sln     text eol=crlf
+*.md      text
+*.json    text
+*.html    text
